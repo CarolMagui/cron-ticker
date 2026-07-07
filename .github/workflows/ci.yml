@@ -1,7 +1,4 @@
-# .github/workflows/ci.yml
-# Workflow de la Clase 1 — se va construyendo paso a paso
-
-name: CI Pipeline
+name: Pipeline CI - cron-ticker
 
 on:
   push:
@@ -11,23 +8,22 @@ on:
   workflow_dispatch:
 
 jobs:
-
-  run-tests:
-    name: Run Tests
+  tests:
+    name: Ejecutar pruebas
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Descargar el codigo del repositorio
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Instalar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install dependencies
+      - name: Instalar dependencias del proyecto
         run: npm ci
 
-      - name: Run tests
+      - name: Correr los tests con Jest
         run: npm test
